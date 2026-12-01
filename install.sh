@@ -11,7 +11,7 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(fish starship git hypr kitty ghostty antigravity zsh gnome bin herdr agents)
+PACKAGES=(fish starship git hypr noctalia kitty ghostty antigravity zsh gnome bin herdr agents)
 
 desc() {
     case "$1" in
@@ -19,6 +19,7 @@ desc() {
         starship)    echo "Prompt Starship (~/.config/starship.toml)" ;;
         git)         echo "Aliases git + identidad work/personal (elige al instalar)" ;;
         hypr)        echo "Hyprland CachyOS, atajo SUPER+G + run-or-raise kitty+herdr (Super+Shift+Enter, ~/.local/bin/herdr-hypr-focus)" ;;
+        noctalia)    echo "Noctalia shell CachyOS/Hyprland (~/.config/noctalia/config.toml: notificaciones/OSD follow-focus)" ;;
         kitty)       echo "Terminal Kitty (~/.config/kitty/)" ;;
         ghostty)     echo "Terminal Ghostty, Fedora/GNOME (~/.config/ghostty/ + themes + css)" ;;
         antigravity) echo "Antigravity settings.json (solo ajustes, sin cachés)" ;;
@@ -69,7 +70,7 @@ pkg_extra_bins() {
     esac
 }
 
-PRESET_CACHY=(fish starship git hypr kitty antigravity bin herdr agents)
+PRESET_CACHY=(fish starship git hypr noctalia kitty antigravity bin herdr agents)
 PRESET_FEDORA=(fish zsh starship git ghostty antigravity gnome bin herdr agents)
 
 default_selection() {
